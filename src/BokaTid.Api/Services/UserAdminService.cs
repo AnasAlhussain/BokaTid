@@ -16,10 +16,10 @@ public interface IUserAdminService
     Task<ServiceResult<PagedResult<AuditLogDto>>> GetAuditLogsAsync(int page, int pageSize);
 }
 
-/// <summary>
+/// 
 /// Hantering av konton och roller.
 /// Admin: får hantera anställda och kunder.  SuperAdmin: får dessutom hantera admins och ändra roller.
-/// </summary>
+
 public class UserAdminService(
     AppDbContext db,
     UserManager<AppUser> userManager,
@@ -29,7 +29,7 @@ public class UserAdminService(
 {
     private bool IsSuperAdmin => currentUser.Role == Roles.SuperAdmin;
 
-    /// <summary>Vilka roller den inloggade får skapa, lista och (in)aktivera.</summary>
+    ///Vilka roller den inloggade får skapa, lista och (in)aktivera.
     private bool MayManage(string targetRole) => currentUser.Role switch
     {
         Roles.SuperAdmin => true,

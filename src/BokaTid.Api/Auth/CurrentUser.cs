@@ -2,10 +2,9 @@ using System.Security.Claims;
 
 namespace BokaTid.Api.Auth;
 
-/// <summary>
+
 /// Den inloggade användaren, hämtad från den validerade JWT-token.
 /// Id och roll tas ALDRIG från request-body eller query-sträng.
-/// </summary>
 public interface ICurrentUser
 {
     bool IsAuthenticated { get; }

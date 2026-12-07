@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BokaTid.Api.Domain;
 
-/// <summary>Användare. Utökar Identitys användare med namn och status.</summary>
+//Användare. Utökar Identitys användare med namn och status.</.>
 public class AppUser : IdentityUser
 {
     [MaxLength(100)] public string FirstName { get; set; } = string.Empty;
@@ -17,7 +17,7 @@ public class AppUser : IdentityUser
     public ICollection<TimeSlot> TimeSlots { get; set; } = new List<TimeSlot>();
 }
 
-/// <summary>En tjänst som kan bokas, t.ex. klippning.</summary>
+//En tjänst som kan bokas, t.ex. klippning.</.>
 public class Service
 {
     public int Id { get; set; }
@@ -28,7 +28,7 @@ public class Service
     public bool IsActive { get; set; } = true;
 }
 
-/// <summary>En tid som en anställd har lagt ut. Alla tider lagras i UTC.</summary>
+//En tid som en anställd har lagt ut. Alla tider lagras i UTC.</.>
 public class TimeSlot
 {
     public int Id { get; set; }
@@ -38,7 +38,7 @@ public class TimeSlot
     public DateTime EndTime { get; set; }
     public bool IsBooked { get; set; }
 
-    /// <summary>Optimistisk låsning – två samtidiga bokningar av samma tid ger konflikt.</summary>
+    //Optimistisk låsning – två samtidiga bokningar av samma tid ger konflikt.</.>
     [Timestamp] public byte[]? RowVersion { get; set; }
 
     public int DurationMinutes => (int)(EndTime - StartTime).TotalMinutes;
@@ -51,7 +51,7 @@ public enum BookingStatus
     Completed
 }
 
-/// <summary>En bokning. Kunden (CustomerId) är ägare av bokningen.</summary>
+//En bokning. Kunden (CustomerId) är ägare av bokningen.</.>
 public class Booking
 {
     public int Id { get; set; }
@@ -72,7 +72,7 @@ public class Booking
     public string? CancelledByUserId { get; set; }
 }
 
-/// <summary>Spårbarhet för säkerhetsrelevanta händelser.</summary>
+//Spårbarhet för säkerhetsrelevanta händelser.</.>
 public class AuditLog
 {
     public long Id { get; set; }

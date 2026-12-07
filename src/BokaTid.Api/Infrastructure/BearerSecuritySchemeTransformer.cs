@@ -4,10 +4,10 @@ using Microsoft.OpenApi;
 
 namespace BokaTid.Api.Infrastructure;
 
-/// <summary>
+
 /// Lägger till JWT (Bearer) i OpenAPI-dokumentet så att Swagger UI får en "Authorize"-knapp
 /// och skickar med token i alla anrop.
-/// </summary>
+
 internal sealed class BearerSecuritySchemeTransformer(IAuthenticationSchemeProvider authenticationSchemeProvider)
     : IOpenApiDocumentTransformer
 {

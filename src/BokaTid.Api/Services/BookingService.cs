@@ -11,7 +11,7 @@ public class BookingOptions
 {
     public const string SectionName = "Booking";
 
-    /// <summary>Hur många timmar innan starttid en kund senast får avboka.</summary>
+    ///Hur många timmar innan starttid en kund senast får avboka.
     public int CustomerCancellationLimitHours { get; set; } = 24;
 }
 
@@ -24,10 +24,9 @@ public interface IBookingService
     Task<ServiceResult<BookingDto>> CompleteAsync(int id);
 }
 
-/// <summary>
 /// Affärsregler för bokningar. Här besvaras de två säkerhetsfrågorna:
 /// 1) Vilken roll har användaren?  2) Vem äger bokningen?
-/// </summary>
+
 public class BookingService(
     AppDbContext db,
     ICurrentUser currentUser,
@@ -209,10 +208,9 @@ public class BookingService(
         return ServiceResult<BookingDto>.Ok(BookingDto.From(booking));
     }
 
-    /// <summary>
     /// Personal får nå alla bokningar. En kund får bara nå bokningar den äger.
     /// Vid nekad åtkomst svarar vi 404 (inte 403) så att man inte kan gissa sig fram till vilka id:n som finns.
-    /// </summary>
+    
     private async Task<bool> CanAccessAsync(Booking booking, string operation)
     {
         if (Roles.IsStaff(currentUser.Role)) return true;

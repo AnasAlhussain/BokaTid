@@ -1,6 +1,6 @@
 namespace BokaTid.Api.Domain;
 
-/// <summary>Rollnamn. Används både i databasen och i [Authorize(Roles = ...)].</summary>
+/// Rollnamn. Används både i databasen och i [Authorize(Roles = ...)].
 public static class Roles
 {
     public const string SuperAdmin = "SuperAdmin";
@@ -8,10 +8,10 @@ public static class Roles
     public const string Employee = "Employee";
     public const string Customer = "Customer";
 
-    /// <summary>All personal: får se alla bokningar.</summary>
+    /// All personal: får se alla bokningar.
     public const string Staff = SuperAdmin + "," + Admin + "," + Employee;
 
-    /// <summary>Får hantera tjänster, anställda och alla tidsluckor.</summary>
+    ///Får hantera tjänster, anställda och alla tidsluckor.
     public const string Administrators = SuperAdmin + "," + Admin;
 
     public static readonly string[] All = [SuperAdmin, Admin, Employee, Customer];
@@ -20,7 +20,7 @@ public static class Roles
     public static bool IsAdministrator(string? role) => role is SuperAdmin or Admin;
 }
 
-/// <summary>Namn på händelser i audit-loggen.</summary>
+/// Namn på händelser i audit-loggen.
 public static class AuditActions
 {
     public const string Login = "Login";

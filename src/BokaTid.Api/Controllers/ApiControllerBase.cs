@@ -7,7 +7,7 @@ namespace BokaTid.Api.Controllers;
 [Produces("application/json")]
 public abstract class ApiControllerBase : ControllerBase
 {
-    /// <summary>Översätter ett ServiceResult till rätt HTTP-svar. Fel returneras som ProblemDetails.</summary>
+    /// >Översätter ett ServiceResult till rätt HTTP-svar. Fel returneras som ProblemDetails.
     protected ActionResult<T> ToActionResult<T>(ServiceResult<T> result, string? createdAtAction = null,
         Func<T, object>? routeValues = null)
     {

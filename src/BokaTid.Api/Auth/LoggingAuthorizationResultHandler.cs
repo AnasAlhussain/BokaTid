@@ -5,10 +5,10 @@ using Microsoft.AspNetCore.Authorization.Policy;
 
 namespace BokaTid.Api.Auth;
 
-/// <summary>
+
 /// Loggar nekad åtkomst (401/403) innan standardhanteringen skickar svaret.
 /// Gör att vi kan se i loggen när någon försöker nå något de inte får.
-/// </summary>
+
 public class LoggingAuthorizationResultHandler(ILogger<LoggingAuthorizationResultHandler> logger)
     : IAuthorizationMiddlewareResultHandler
 {

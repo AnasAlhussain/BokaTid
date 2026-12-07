@@ -9,7 +9,7 @@ namespace BokaTid.Api.Controllers;
 [Route("api/auth")]
 public class AuthController(IAuthService authService) : ApiControllerBase
 {
-    /// <summary>Registrera ett nytt kundkonto. Rollen blir alltid Customer.</summary>
+    /// Registrera ett nytt kundkonto. Rollen blir alltid Customer.
     [HttpPost("register")]
     [AllowAnonymous]
     [EnableRateLimiting("auth")]
@@ -18,7 +18,7 @@ public class AuthController(IAuthService authService) : ApiControllerBase
     public async Task<ActionResult<UserDto>> Register(RegisterRequest request) =>
         ToActionResult(await authService.RegisterAsync(request));
 
-    /// <summary>Logga in och få en JWT.</summary>
+    /// >Logga in och få en JWT
     [HttpPost("login")]
     [AllowAnonymous]
     [EnableRateLimiting("auth")]
@@ -27,7 +27,7 @@ public class AuthController(IAuthService authService) : ApiControllerBase
     public async Task<ActionResult<LoginResponse>> Login(LoginRequest request) =>
         ToActionResult(await authService.LoginAsync(request));
 
-    /// <summary>Den inloggade användarens profil och roll.</summary>
+    /// Den inloggade användarens profil och roll.
     [HttpGet("me")]
     [Authorize]
     [ProducesResponseType<UserDto>(StatusCodes.Status200OK)]

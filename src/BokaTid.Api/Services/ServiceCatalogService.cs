@@ -14,8 +14,7 @@ public interface IServiceCatalogService
     Task<ServiceResult<ServiceDto>> UpdateAsync(int id, UpsertServiceRequest request);
     Task<ServiceResult<ServiceDto>> DeactivateAsync(int id);
 }
-
-/// <summary>Tjänster som salongen erbjuder (klippning m.m.).</summary>
+/// >Tjänster som salongen erbjuder (klippning m.m.).
 public class ServiceCatalogService(AppDbContext db, ICurrentUser currentUser, ILogger<ServiceCatalogService> logger)
     : IServiceCatalogService
 {
@@ -80,7 +79,7 @@ public class ServiceCatalogService(AppDbContext db, ICurrentUser currentUser, IL
         return ServiceResult<ServiceDto>.Ok(ServiceDto.From(service));
     }
 
-    /// <summary>Tjänster tas inte bort (bokningar pekar på dem) – de inaktiveras.</summary>
+    /// Tjänster tas inte bort (bokningar pekar på dem) – de inaktiveras.
     public async Task<ServiceResult<ServiceDto>> DeactivateAsync(int id)
     {
         var service = await db.Services.FirstOrDefaultAsync(s => s.Id == id);

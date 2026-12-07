@@ -10,9 +10,8 @@ namespace BokaTid.Api.Controllers;
 [Authorize]
 public class TimeSlotsController(ITimeSlotService timeSlots) : ApiControllerBase
 {
-    /// <summary>
     /// Lista tider. Kunder ser bara lediga framtida tider. Personal kan se alla.
-    /// </summary>
+    
     /// <param name="date">Datum (yyyy-MM-dd, UTC).</param>
     /// <param name="employeeId">Filtrera på anställd.</param>
     /// <param name="onlyAvailable">Endast lediga tider (alltid sant för kunder).</param>
@@ -21,13 +20,13 @@ public class TimeSlotsController(ITimeSlotService timeSlots) : ApiControllerBase
         [FromQuery] DateOnly? date, [FromQuery] string? employeeId, [FromQuery] bool onlyAvailable = true) =>
         ToActionResult(await timeSlots.GetAsync(date, employeeId, onlyAvailable));
 
-    /// <summary>Skapa en ledig tid. En anställd skapar tider åt sig själv, en admin åt valfri anställd.</summary>
+    /// Skapa en ledig tid. En anställd skapar tider åt sig själv, en admin åt valfri anställd.
     [HttpPost]
     [Authorize(Roles = Roles.Staff)]
     public async Task<ActionResult<TimeSlotDto>> Create(CreateTimeSlotRequest request) =>
         ToActionResult(await timeSlots.CreateAsync(request));
 
-    /// <summary>Ta bort en obokad tid. En anställd får bara ta bort sina egna tider.</summary>
+    /// Ta bort en obokad tid. En anställd får bara ta bort sina egna tider.
     [HttpDelete("{id:int}")]
     [Authorize(Roles = Roles.Staff)]
     public async Task<IActionResult> Delete(int id)

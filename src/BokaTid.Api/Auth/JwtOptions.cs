@@ -7,7 +7,7 @@ public class JwtOptions
     public string Issuer { get; set; } = string.Empty;
     public string Audience { get; set; } = string.Empty;
 
-    /// <summary>Hemlig signeringsnyckel. Minst 32 tecken. Sätts via User Secrets / miljövariabel – aldrig i Git.</summary>
+    /// >Hemlig signeringsnyckel. Minst 32 tecken. Sätts via User Secrets / miljövariabel – aldrig i Git.
     public string Key { get; set; } = string.Empty;
 
     public int ExpiresMinutes { get; set; } = 60;

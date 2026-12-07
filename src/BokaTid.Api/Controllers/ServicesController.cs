@@ -9,7 +9,7 @@ namespace BokaTid.Api.Controllers;
 [Route("api/services")]
 public class ServicesController(IServiceCatalogService catalog) : ApiControllerBase
 {
-    /// <summary>Lista tjänster. Alla (även ej inloggade) ser aktiva tjänster.</summary>
+    /// >Lista tjänster. Alla (även ej inloggade) ser aktiva tjänster.
     [HttpGet]
     [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<ServiceDto>>> GetAll([FromQuery] bool includeInactive = false) =>
@@ -30,7 +30,7 @@ public class ServicesController(IServiceCatalogService catalog) : ApiControllerB
     public async Task<ActionResult<ServiceDto>> Update(int id, UpsertServiceRequest request) =>
         ToActionResult(await catalog.UpdateAsync(id, request));
 
-    /// <summary>Inaktiverar tjänsten (den tas inte bort eftersom bokningar pekar på den).</summary>
+    /// Inaktiverar tjänsten (den tas inte bort eftersom bokningar pekar på den)
     [HttpDelete("{id:int}")]
     [Authorize(Roles = Roles.Administrators)]
     public async Task<ActionResult<ServiceDto>> Deactivate(int id) =>

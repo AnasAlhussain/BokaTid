@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BokaTid.Api.Infrastructure;
 
-/// <summary>
+
 /// Fångar alla ohanterade fel, loggar dem och returnerar ett ProblemDetails-svar
 /// UTAN stacktrace eller interna detaljer till klienten.
-/// </summary>
+
 public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger, IProblemDetailsService problemDetails)
     : IExceptionHandler
 {
@@ -34,7 +34,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger, IPro
     }
 }
 
-/// <summary>Grundläggande säkerhetsheaders på alla svar.</summary>
+/// Grundläggande säkerhetsheaders på alla svar.
 public class SecurityHeadersMiddleware(RequestDelegate next)
 {
     public Task InvokeAsync(HttpContext context)
@@ -50,10 +50,9 @@ public class SecurityHeadersMiddleware(RequestDelegate next)
 
 public static class DatabaseInitializer
 {
-    /// <summary>
     /// Skapar/uppdaterar databasen och lägger in påhittad testdata.
     /// Körs när Database:InitializeOnStartup är true (standard i Development).
-    /// </summary>
+    
     public static async Task InitializeDatabaseAsync(this WebApplication app)
     {
         var initialize = app.Configuration.GetValue("Database:InitializeOnStartup", app.Environment.IsDevelopment());

@@ -11,10 +11,10 @@ public enum ResultStatus
     Conflict
 }
 
-/// <summary>
+/// 
 /// Resultat från service-lagret. Controllern översätter status till HTTP-statuskod,
 /// så att affärsreglerna kan testas utan HTTP.
-/// </summary>
+
 public record ServiceResult<T>(ResultStatus Status, T? Value = default, string? Error = null)
 {
     public bool IsSuccess => Status is ResultStatus.Ok or ResultStatus.Created;

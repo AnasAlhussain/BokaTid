@@ -206,5 +206,5 @@ finally
     await Log.CloseAndFlushAsync();
 }
 
-/// <summary>Gör Program åtkomlig för integrationstester (WebApplicationFactory).</summary>
+/// Gör Program åtkomlig för integrationstester (WebApplicationFactory).
 public partial class Program;

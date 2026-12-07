@@ -10,10 +10,10 @@ public interface IAuditService
         string? details = null, string? userId = null);
 }
 
-/// <summary>
+
 /// Sparar säkerhetsrelevanta händelser i AuditLogs. Inga lösenord, tokens eller personuppgifter
 /// skrivs hit – bara användar-id, vad som hände och på vilken resurs.
-/// </summary>
+
 public class AuditService(AppDbContext db, ICurrentUser currentUser, TimeProvider timeProvider,
     ILogger<AuditService> logger) : IAuditService
 {

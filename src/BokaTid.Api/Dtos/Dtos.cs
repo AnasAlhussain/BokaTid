@@ -73,7 +73,7 @@ public record BookingDto(
     DateTime CreatedAt,
     DateTime? CancelledAt)
 {
-    /// <summary>Kräver att TimeSlot (med Employee), Service och Customer är laddade.</summary>
+    /// Kräver att TimeSlot (med Employee), Service och Customer är laddade.
     public static BookingDto From(Booking b) => new(
         b.Id,
         b.Status.ToString(),

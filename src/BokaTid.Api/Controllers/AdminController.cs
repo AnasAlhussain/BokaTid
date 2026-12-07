@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BokaTid.Api.Controllers;
 
-/// <summary>Administration. Hela controllern kräver Admin eller SuperAdmin; vissa endpoints kräver SuperAdmin.</summary>
+/// Administration. Hela controllern kräver Admin eller SuperAdmin; vissa endpoints kräver SuperAdmin
 [Route("api/admin")]
 [Authorize(Roles = Roles.Administrators)]
 public class AdminController(IUserAdminService users) : ApiControllerBase
@@ -38,7 +38,7 @@ public class AdminController(IUserAdminService users) : ApiControllerBase
     public async Task<ActionResult<UserDto>> ChangeRole(string id, ChangeRoleRequest request) =>
         ToActionResult(await users.ChangeRoleAsync(id, request.Role));
 
-    /// <summary>Aktivera/inaktivera konto. Admin: anställda och kunder. SuperAdmin: alla.</summary>
+    /// Aktivera/inaktivera konto. Admin: anställda och kunder. SuperAdmin: alla
     [HttpPut("users/{id}/active")]
     public async Task<ActionResult<UserDto>> SetActive(string id, SetActiveRequest request) =>
         ToActionResult(await users.SetActiveAsync(id, request.IsActive));

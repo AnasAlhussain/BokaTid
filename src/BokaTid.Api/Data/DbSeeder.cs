@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BokaTid.Api.Data;
 
-/// <summary>
+
 /// Skapar roller och påhittad testdata. ALL data här är påhittad –
 /// e-postadresserna använder den reserverade domänen example.com.
 /// Lösenordet för testkontona läses från konfigurationen (User Secrets), aldrig från koden.
-/// </summary>
+
 public class DbSeeder(
     AppDbContext db,
     UserManager<AppUser> userManager,
