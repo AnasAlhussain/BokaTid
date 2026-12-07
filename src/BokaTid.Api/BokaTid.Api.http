@@ -1,0 +1,115 @@
+### BokaTid API – manuella anrop (Visual Studio, Rider eller VS Code REST Client)
+### Byt lösenord nedan till det du satte i User Secrets (Seed:DefaultPassword).
+
+@host = https://localhost:7180
+@password = Test1234!
+
+### ---------- Inloggning ----------
+
+# @name loginKlara
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "klara.kund@example.com", "password": "{{password}}" }
+
+###
+
+# @name loginKalle
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "kalle.kund@example.com", "password": "{{password}}" }
+
+###
+
+# @name loginErik
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "erik.anstalld@example.com", "password": "{{password}}" }
+
+###
+
+# @name loginAdmin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "{{password}}" }
+
+###
+
+# @name loginSuper
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "superadmin@example.com", "password": "{{password}}" }
+
+###
+
+@klara = {{loginKlara.response.body.$.token}}
+@kalle = {{loginKalle.response.body.$.token}}
+@erik = {{loginErik.response.body.$.token}}
+@admin = {{loginAdmin.response.body.$.token}}
+@super = {{loginSuper.response.body.$.token}}
+
+### Vem är jag?
+GET {{host}}/api/auth/me
+Authorization: Bearer {{klara}}
+
+### ---------- Tjänster och tider ----------
+
+GET {{host}}/api/services
+
+###
+GET {{host}}/api/timeslots
+Authorization: Bearer {{klara}}
+
+### ---------- Bokningar ----------
+
+### Klara ser bara sina egna bokningar
+GET {{host}}/api/bookings
+Authorization: Bearer {{klara}}
+
+### Erik (personal) ser alla bokningar
+GET {{host}}/api/bookings
+Authorization: Bearer {{erik}}
+
+### Klara bokar en tid (byt timeSlotId till en ledig tid från GET /api/timeslots)
+POST {{host}}/api/bookings
+Authorization: Bearer {{klara}}
+Content-Type: application/json
+
+{ "timeSlotId": 10, "serviceId": 1, "note": "Testbokning" }
+
+### ---------- Ska NEKAS ----------
+
+### Kalle försöker läsa en bokning som tillhör Klara -> 404 (byt id till en av Klaras bokningar)
+GET {{host}}/api/bookings/1
+Authorization: Bearer {{kalle}}
+
+### Kalle försöker avboka Klaras bokning -> 404
+POST {{host}}/api/bookings/1/cancel
+Authorization: Bearer {{kalle}}
+
+### Kund försöker nå admin-API -> 403
+GET {{host}}/api/admin/employees
+Authorization: Bearer {{klara}}
+
+### Anställd försöker ändra en tjänst -> 403
+PUT {{host}}/api/services/1
+Authorization: Bearer {{erik}}
+Content-Type: application/json
+
+{ "name": "Klippning", "description": "Billigare!", "durationMinutes": 45, "price": 1, "isActive": true }
+
+### Admin försöker läsa audit-loggen -> 403
+GET {{host}}/api/admin/audit-logs
+Authorization: Bearer {{admin}}
+
+### Utan token -> 401
+GET {{host}}/api/bookings
+
+### ---------- SuperAdmin ----------
+
+GET {{host}}/api/admin/audit-logs?page=1&pageSize=20
+Authorization: Bearer {{super}}

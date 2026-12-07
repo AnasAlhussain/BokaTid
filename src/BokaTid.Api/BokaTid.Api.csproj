@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>BokaTid.Api</RootNamespace>
+		<UserSecretsId>bokatid-api-2f6c1d0e</UserSecretsId>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);1591</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Inloggning: ASP.NET Core Identity + JWT -->
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+
+		<!-- Databas: SQL Server via EF Core -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+		<!-- "contentfiles" är borttaget med flit: annars visas BuildHost-mapparna i projektet -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<!-- API-dokumentation: inbyggd OpenAPI + Swagger UI -->
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.2.1" />
+
+		<!-- Loggning -->
+		<PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Gör interna klasser synliga för testprojekten som läggs till senare -->
+		<InternalsVisibleTo Include="BokaTid.Api.Tests" />
+		<InternalsVisibleTo Include="BokaTid.Api.IntegrationTests" />
+		<InternalsVisibleTo Include="BokaTid.Api.Specs" />
+	</ItemGroup>
+
+</Project>

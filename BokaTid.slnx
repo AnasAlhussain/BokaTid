@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BokaTid.Api/BokaTid.Api.csproj" />
+  </Folder>
+</Solution>
