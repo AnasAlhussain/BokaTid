@@ -1,0 +1,782 @@
+/* BokaTid – stil
+   Sval, lugn salongskänsla: dimgrön bakgrund, djup petrol som huvudfärg och
+   en mjuk rosa som markerar det du har valt. Tidsväljaren är sidans fokus. */
+
+:root {
+  --bg: #eef2f0;
+  --surface: #ffffff;
+  --ink: #1d2a33;
+  --muted: #5b6b72;
+  --line: #d3ddd9;
+  --primary: #1f6f6b;
+  --primary-dark: #17524f;
+  --selected: #f2c4c9;
+  --selected-ink: #5c1f2a;
+  --danger: #a63d2f;
+  --ok: #2f7a4f;
+
+  --radius-small: 6px;
+  --radius: 12px;
+  --focus: 0 0 0 3px #1f6f6b55;
+
+  font-family: 'Avenir Next', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Ordmärke ---------- */
+
+.wordmark {
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+  color: var(--primary-dark);
+}
+
+.wordmark-tid {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.wordmark-large {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1;
+  color: var(--surface);
+}
+
+.wordmark-large .wordmark-tid {
+  color: var(--selected);
+}
+
+/* ---------- Ram ---------- */
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-small);
+  font-weight: 550;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a.active {
+  color: var(--primary-dark);
+  background: #1f6f6b14;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.account-name {
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.role-tag {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* ---------- Knappar och fält ---------- */
+
+.button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.button-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.button-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.button-quiet:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: transparent;
+  background: #1d2a330d;
+}
+
+.button-wide {
+  width: 100%;
+  padding: 0.75rem 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  box-shadow: var(--focus);
+  outline: none;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+}
+
+/* ---------- Meddelanden ---------- */
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-small);
+  background: #1d2a330d;
+  border-left: 4px solid var(--muted);
+}
+
+.notice-error {
+  background: #a63d2f12;
+  border-left-color: var(--danger);
+  color: #7a2a20;
+}
+
+.notice-success {
+  background: #2f7a4f14;
+  border-left-color: var(--ok);
+  color: #1f5236;
+}
+
+.loading,
+.empty {
+  color: var(--muted);
+  padding: 1.5rem 0;
+}
+
+.status {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.status-booked {
+  background: #1f6f6b1a;
+  color: var(--primary-dark);
+}
+
+.status-completed {
+  background: #2f7a4f1a;
+  color: #1f5236;
+}
+
+.status-cancelled {
+  background: #a63d2f14;
+  color: #7a2a20;
+  text-decoration: line-through;
+}
+
+/* ---------- Inloggning ---------- */
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.login-intro {
+  background: var(--primary-dark);
+  color: #fff;
+  padding: clamp(2rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.25rem;
+}
+
+.login-lead {
+  font-size: 1.25rem;
+  max-width: 28ch;
+  color: #dbe9e6;
+}
+
+.login-panel {
+  padding: clamp(2rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 480px;
+  width: 100%;
+}
+
+.dev-accounts {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dev-accounts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Bokning ---------- */
+
+.step {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.step h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.service {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.service input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.service:hover {
+  border-color: var(--muted);
+}
+
+.service:has(input:focus-visible) {
+  box-shadow: var(--focus);
+}
+
+.service.is-selected {
+  border-color: var(--selected-ink);
+  background: var(--selected);
+}
+
+.service-name {
+  font-weight: 650;
+}
+
+.service-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.service.is-selected .service-meta,
+.service.is-selected .service-description {
+  color: var(--selected-ink);
+}
+
+.service-description {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+.day-strip {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.day {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.day::first-letter {
+  text-transform: uppercase;
+}
+
+.day.is-selected {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* Tidsväljaren: en kolumn per person i personalen, som en tidbok. */
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.schedule-column {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  border-top: 4px solid var(--primary);
+}
+
+.schedule-column h3 {
+  margin-bottom: 0.85rem;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 0.5rem;
+}
+
+.time {
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0.6rem 0;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.time:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.time.is-selected {
+  background: var(--selected);
+  border-color: var(--selected-ink);
+  color: var(--selected-ink);
+}
+
+.summary {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 560px;
+  justify-items: start;
+}
+
+.summary .field {
+  width: 100%;
+}
+
+.summary-when,
+.confirmation-when {
+  font-size: 1.35rem;
+  font-weight: 650;
+  margin: 0;
+  text-transform: none;
+}
+
+.summary-when::first-letter,
+.confirmation-when::first-letter {
+  text-transform: uppercase;
+}
+
+.confirmation {
+  max-width: 560px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem;
+  border-top: 6px solid var(--selected);
+}
+
+/* ---------- Mina bokningar ---------- */
+
+.my-bookings section {
+  margin-bottom: 2.5rem;
+}
+
+.booking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.booking {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.booking-when {
+  display: grid;
+}
+
+.booking-time {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.booking-day {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.booking-what {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  align-items: center;
+  max-width: 260px;
+  text-align: right;
+}
+
+.booking-actions p {
+  margin: 0;
+}
+
+.booking-list-quiet .booking {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.booking-list-quiet .booking-time {
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+/* ---------- Personal ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+
+.field-inline select {
+  min-width: 140px;
+}
+
+.date-control {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.date-control input {
+  font: inherit;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+.day-summary {
+  font-weight: 600;
+}
+
+.day-summary::first-letter {
+  text-transform: uppercase;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--muted);
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table td .small {
+  display: block;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cell-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cell-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cell-actions .button + .button {
+  margin-left: 0.35rem;
+}
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 760px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login-intro {
+    min-height: 40vh;
+  }
+
+  .booking {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .booking-actions {
+    justify-content: flex-start;
+    text-align: left;
+    max-width: none;
+  }
+
+  .topbar-inner {
+    gap: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

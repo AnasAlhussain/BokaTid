@@ -12,8 +12,9 @@
 
 	<ItemGroup>
 		<!-- Inloggning: ASP.NET Core Identity + JWT -->
-		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
 
 		<!-- Databas: SQL Server via EF Core -->
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
